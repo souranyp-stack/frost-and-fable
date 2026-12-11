@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frost &amp; Fable — Christmas Village</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070c1c'/%3E%3Cpath d='M32 10v44M13 21l38 22M13 43l38-22' stroke='%23bfe8ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <header class="title ui">
+      <span class="eyebrow">A Christmas village</span>
+      <h1>Frost <em>&amp;</em> Fable</h1>
+    </header>
+
+    <!-- contextual: what the keys do here, shown on arrival in a mode, then fading -->
+    <p id="hint-line" class="hint-line ui" aria-live="polite"></p>
+
+    <!-- interaction prompt: "E  Leave the rink" -->
+    <div id="prompt" class="prompt" aria-live="polite"><kbd>E</kbd><span class="prompt-label"></span><span class="prompt-sub"></span></div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <!-- little surprises found in the shops -->
+    <div id="collect" class="collect ui" title="Little surprises found in the shops"><span class="collect-star">✦</span> <span id="collect-n">0</span><span class="collect-of">/<span id="collect-total">16</span></span></div>
+
+    <label id="fp-settings" class="fp-settings ui">Look speed <input id="look-speed" type="range" min="0.3" max="2.5" step="0.05" value="1" /></label>
+
+    <nav id="dock" class="dock ui" aria-label="Views">
+      <div class="dock-views" role="group">
+        <button type="button" data-view="overview">Village</button>
+        <button type="button" data-view="rink">Rink</button>
+        <button type="button" data-view="skate">Skate</button>
+        <button type="button" data-view="explore">Explore</button>
+        <button type="button" data-view="firstPerson">First Person</button>
+        <button type="button" data-view="cinematic">Cinematic</button>
+      </div>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button type="button" id="dest-btn" class="dock-place" title="Destinations (G)" aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 17.5s5.5-5.2 5.5-9.3a5.5 5.5 0 0 0-11 0c0 4.1 5.5 9.3 5.5 9.3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="10" cy="8.2" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+        Destinations
+      </button>
+      <button type="button" id="film-btn" class="dock-place" title="Opening film and Showcase" aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8.5 7.6v4.8l4-2.4z" fill="currentColor" /></svg>
+        Showcase
+      </button>
+      <button type="button" id="sound-btn" class="dock-icon" title="Sound and music (M toggles music)" aria-label="Sound and music" aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><path class="snd-on" d="M13.5 7.2a4 4 0 0 1 0 5.6M15.6 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /><path class="snd-off" d="M13.5 7.5l5 5M18.5 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+      </button>
+      <button type="button" id="reset-view" class="dock-icon" title="Reset view" aria-label="Reset view">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /><path d="M5.5 2.5v3.8h3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <button type="button" id="hide-ui" class="dock-icon" title="Hide interface (H)" aria-label="Hide interface">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M3 17L17 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+      </button>
+    </nav>
+
+    <!-- destinations: opens above the dock -->
+    <div id="dest-menu" class="dest-menu ui" role="dialog" aria-label="Destinations" hidden>
+      <div class="dest-head">
+        <span class="dest-title">Travel to</span>
+        <div class="dest-mode" role="group" aria-label="Travel style">
+          <button type="button" data-travel="quick" title="A short fade">Quick</button>
+          <button type="button" data-travel="scenic" title="A flight over the village">Scenic</button>
+        </div>
+      </div>
+      <ul id="dest-list" class="dest-list"></ul>
+    </div>
+
+    <!-- sound: opens above the dock -->
+    <div id="sound-menu" class="pop-menu ui" role="dialog" aria-label="Sound" hidden>
+      <div class="pop-row">
+        <button type="button" class="pop-toggle" id="music-on" aria-pressed="true">Music</button>
+        <input id="music-vol" type="range" min="0" max="1" step="0.01" aria-label="Music volume" />
+      </div>
+      <div class="pop-row">
+        <button type="button" class="pop-toggle" id="sound-on" aria-pressed="true">Effects</button>
+        <input id="sound-vol" type="range" min="0" max="1" step="0.01" aria-label="Effects volume" />
+      </div>
+      <p class="pop-note" id="now-playing">"Lanterns on the Ice" · original score</p>
+    </div>
+
+    <!-- films: the opening, and the Showcase for recording -->
+    <div id="film-menu" class="pop-menu ui" role="dialog" aria-label="Films" hidden>
+      <button type="button" class="pop-item" data-film="opening"><b>Play the opening</b><span>The 40-second arrival film</span></button>
+      <button type="button" class="pop-item" data-film="showcase"><b>Start Showcase</b><span>A 60-second film cut to the music, interface hidden, for recording</span></button>
+      <div class="pop-row pop-split">
+        <span class="pop-label">Frame</span>
+        <div class="seg" role="group" aria-label="Frame">
+          <button type="button" data-frame="landscape">16:9</button>
+          <button type="button" data-frame="portrait">9:16</button>
+        </div>
+      </div>
+      <div class="pop-row pop-split">
+        <span class="pop-label">Titles</span>
+        <div class="seg" role="group" aria-label="Titles">
+          <button type="button" data-titles="on">On</button>
+          <button type="button" data-titles="off">Off</button>
+        </div>
+      </div>
+      <div class="pop-row pop-split">
+        <span class="pop-label">Quality</span>
+        <div class="seg" role="group" aria-label="Graphics quality">
+          <button type="button" data-quality="high" title="The full picture">High</button>
+          <button type="button" data-quality="balanced" title="The same look at a lower cost">Balanced</button>
+          <button type="button" data-quality="performance" title="For older or integrated graphics">Perf.</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- the films' own titles: part of the picture, so they stay when the interface is hidden -->
+    <div id="film-title" class="film-title" aria-hidden="true">
+      <span class="eyebrow">A Christmas village</span>
+      <h1>Frost <em>&amp;</em> Fable</h1>
+      <span class="film-tag">Lanterns, ice and hot chocolate</span>
+    </div>
+    <p id="caption" class="caption" aria-live="polite"></p>
+
+    <!-- Showcase controls: appear when the mouse moves -->
+    <div id="showcase-bar" class="showcase-bar" role="toolbar" aria-label="Showcase">
+      <button type="button" id="sc-play" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M6.5 4.5v11M13.5 4.5v11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><path class="i-play" d="M6.5 4.2v11.6L16 10z" fill="currentColor" /></svg></button>
+      <button type="button" id="sc-replay" title="From the start" aria-label="From the start"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /><path d="M5.5 2.5v3.8h3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+      <span class="sc-sep"></span>
+      <div class="seg" role="group" aria-label="Frame">
+        <button type="button" data-frame="landscape">16:9</button>
+        <button type="button" data-frame="portrait">9:16</button>
+      </div>
+      <button type="button" id="sc-titles" class="sc-text" aria-pressed="true">Titles</button>
+      <button type="button" id="sc-music" class="sc-text" aria-pressed="true" title="Music (M)">Music</button>
+      <button type="button" id="sc-full" class="sc-text" title="Full screen (F)">Full screen <kbd>F</kbd></button>
+      <span class="sc-sep"></span>
+      <span class="sc-time" id="sc-time">0:00</span>
+      <button type="button" id="sc-exit" class="sc-text" title="Exit (Esc)">Exit <kbd>Esc</kbd></button>
+    </div>
+
+    <!-- when the interface is hidden: press H, or this (it appears when the mouse moves) -->
+    <button type="button" id="show-ui" class="show-ui">Show interface <kbd>H</kbd></button>
+
+    <!-- a warm fade for going straight to a place -->
+    <div id="fade" class="fade" aria-hidden="true"></div>
+
+    <div id="loader">
+      <div class="loader-inner">
+        <h2>Frost <em>&amp;</em> Fable</h2>
+        <div class="loader-track"><div id="loader-bar"></div></div>
+        <p id="loader-label">Preparing the village</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
