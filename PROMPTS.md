@@ -201,7 +201,7 @@ When finished, show me the actual running result and summarize what has been imp
 
 ## 2. Bring in a real character
 
-The character picture was redrawn in an A-pose with ChatGPT and turned into a 3D model with Tripo 3.1 (on a Fil canvas). The prompt below still says Meshy, which was the plan; Meshy was unavailable, so the model came from Tripo instead. Claude Code then rigged it and made the skating clips in Blender with scripts (in `tools/blender/`).
+The character picture was redrawn in an A-pose with ChatGPT and turned into a 3D model with Tripo 3.1 (on a Fil canvas). Claude Code then rigged it and made the skating clips in Blender with scripts (in `tools/blender/`).
 
 Attached to the prompt: [the A-pose picture](docs/prompt-pictures/stage02-skater-a-pose.png).
 
@@ -212,7 +212,7 @@ The Stage 01 Christmas village environment is complete.
 Now we are introducing the main playable character.
 IMPORTANT: Preserve the entire existing environment. Do not rebuild the village, change its artistic direction or modify the existing architecture.
 1. CHARACTER ASSET
-Use the Meshy-generated character located at:
+Use the Tripo-generated character located at:
 /public/assets/characters/main-skater.glb
 First inspect the actual GLB file.
 Determine:
@@ -228,7 +228,7 @@ Determine:
 Do not assume the model is already rigged or animated.
 If the file is missing, stop and tell me where to place it. Do not invent a replacement character.
 2. CHARACTER APPEARANCE
-Preserve the original Meshy character design.
+Preserve the original Tripo character design.
 The avatar should have:
 
 * Blue skating helmet.
@@ -428,7 +428,7 @@ Frost & Fable
 Stage 03 is complete. We now have four skaters inside our Christmas village.
 Your task is to transform the existing placeholder animations into a convincing, interactive ice skating experience.
 Preserve the existing environment, character models, textures, architecture and Christmas atmosphere.
-Keep the existing three cloned character variants. Do not spend additional Fil or Meshy credits.
+Keep the existing three cloned character variants. Do not spend additional Fil or Tripo credits.
 1. AUDIT THE EXISTING SYSTEM
 Before implementing anything, inspect:
 
@@ -674,7 +674,7 @@ When returning to the rink:
 * Transition into the appropriate skating animation.
 
 Use Blender Python to create the necessary walking animations on the existing skeleton if suitable clips are unavailable.
-Do not spend additional Meshy or Fil credits.
+Do not spend additional Tripo or Fil credits.
 3. WALKING CONTROLLER
 Implement a proper character walking system.
 Controls:
@@ -1601,7 +1601,7 @@ Preserve all existing functionality:
 
 Do not rebuild the project from scratch.
 Create a checkpoint before making major visual changes.
-Do not spend additional Fil or Meshy credits.
+Do not spend additional Fil or Tripo credits.
 You are encouraged to use Blender Python, procedural modeling, custom GLSL shaders and appropriately licensed free 3D assets and textures.
 Do not use flat AI-generated images as substitutes for nearby explorable 3D geometry.
 2. COMPLETELY REFINE THE PINE FOREST
